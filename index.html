@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPP Membership Form - Ward 1 KCB (Offline+Online)</title>
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f4f4f4 0%, #e8e8e8 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: white;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tricolor-bar {
+            height: 20px;
+            width: 100%;
+            display: flex;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .red { background-color: #DA291C; width: 33%; }
+        .black { background-color: #000000; width: 34%; }
+        .green { background-color: #006400; width: 33%; }
+
+        .header {
+            text-align: center;
+            border-bottom: 4px solid black;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            color: #000;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin: 10px 0 5px;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .sub-header {
+            font-size: 18px;
+            font-weight: bold;
+            color: #DA291C;
+            margin-bottom: 5px;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 10px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .online { background-color: #28a745; animation: pulse 2s infinite; }
+        .offline { background-color: #dc3545; }
+        .syncing { background-color: #ffc107; animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            border: 2px solid #e1e5e9;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 16px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #DA291C;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.1);
+        }
+
+        .file-input-container {
+            position: relative;
+            border: 2px dashed #DA291C;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            background: #fff8f8;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-input-container:hover {
+            background: #ffeaea;
+            border-color: #b31b1b;
+        }
+
+        .file-input-container input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-preview {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .file-preview img {
+            max-width: 150px;
+            max-height: 150px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #DA291C 0%, #b31b1b 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(218, 41, 28, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        #loading {
+            display: none;
+            color: #DA291C;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff8f8;
+            border-radius: 8px;
+            border: 1px solid #ffcccc;
+        }
+
+        #success-message {
+            display: none;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #c3e6cb;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #offline-storage {
+            display: none;
+            background: #fff3cd;
+            color: #856404;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #ffeaa7;
+        }
+
+        .offline-count {
+            display: inline-block;
+            background: #856404;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .stats-panel {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #dee2e6;
+            font-size: 14px;
+        }
+
+        .stats-panel div {
+            margin: 5px 0;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer strong {
+            color: #DA291C;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .field {
+                min-width: 100%;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .submit-btn {
+                padding: 15px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tricolor-bar">
+        <div class="red"></div>
+        <div class="black"></div>
+        <div class="green"></div>
+    </div>
+
+    <div class="header">
+        <h1>PAKISTAN PEOPLES PARTY</h1>
+        <h2>Membership Form</h2>
+        <div class="sub-header">Ward 1 - Karachi Cantonment Board (KCB)</div>
+        <div class="status-indicator">
+            <span class="status-dot online" id="statusDot"></span>
+            <span id="statusText">Online</span>
+        </div>
+    </div>
+
+    <div id="offline-storage">
+        ⚠️ <strong>You are currently offline.</strong> Your submission will be saved locally and automatically synced when you reconnect.
+        <span id="pendingCount">0</span> submission(s) pending sync.
+    </div>
+
+    <form id="pppForm">
+        <!-- Photo Upload Section -->
+        <div class="section">
+            <div class="file-input-container">
+                <input type="file" id="photoInput" accept="image/*" required>
+                <div style="color: #DA291C; font-size: 48px; margin-bottom: 10px;">📷</div>
+                <h3 style="color: #DA291C; margin-bottom: 10px;">Upload Passport Picture</h3>
+                <p style="color: #666; margin-bottom: 5px;">Click here to upload your photo</p>
+                <small style="color: #888;">Max size: 2MB (JPG, PNG, JPEG)</small>
+            </div>
+            <div class="file-preview" id="filePreview">
+                <img id="previewImage" alt="Preview">
+                <div style="margin-top: 10px;">
+                    <button type="button" class="btn-secondary" onclick="clearPhoto()" style="padding: 8px 15px; font-size: 14px;">
+                        Remove Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Information -->
+        <div class="section">
+            <h3 style="color: #DA291C; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">Personal Information</h3>
+            
+            <div class="row">
+                <div class="field">
+                    <label>Full Name / Naam:</label>
+                    <input type="text" name="fullName" required placeholder="Enter full name">
+                </div>
+                <div class="field">
+                    <label>Father/Husband Name / Walidiyat:</label>
+                    <input type="text" name="fatherName" required placeholder="Enter father or husband name">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>CNIC Number (Without Dashes):</label>
+                    <input type="tel" name="cnic" placeholder="4230112345671" pattern="[0-9]{13}" title="13 digit CNIC without dashes" required>
+                </div>
+                <div class="field">
+                    <label>Mobile Number:</label>
+                    <input type="tel" name="mobile" required placeholder="03001234567" pattern="[0-9]{11}" title="11 digit mobile number">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Home Address / Pata:</label>
+                    <input type="text" name="address" required placeholder="Complete residential address">
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="field">
+                    <label>Profession / Pesha:</label>
+                    <select name="profession">
+                        <option value="">Select Profession</option>
+                        <option value="Businessman">Businessman</option>
+                        <option value="Student">Student</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Doctor">Doctor</option>
+                        <option value="Engineer">Engineer</option>
+                        <option value="Government Employee">Government Employee</option>
+                        <option value="Private Employee">Private Employee</option>
+                        <option value="Farmer">Farmer</option>
+                        <option value="Housewife">Housewife</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Date of Birth / Tareekh-e-Pedaish:</label>
+                    <input type="date" name="dob" max="<?php echo date('Y-m-d'); ?>">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label>Email Address (Optional):</label>
+                    <input type="email" name="email" placeholder="example@email.com">
+                </div>
+                <div class="field">
+                    <label>Gender / Jins:</label>
+                    <select name="gender">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pledge Section -->
+        <div class="section" style="background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%); padding:25px; border:2px solid #ddd; text-align:center; border-radius: 8px;">
+            <h3 style="color: #DA291C; margin-bottom: 15px;">PLEDGE / HALAF NAMA</h3>
+            <p style="font-style: italic; font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">
+                "I hereby declare that I agree with the constitution and ideology of the Pakistan Peoples Party. I solemnly pledge allegiance to the party leadership and promise to work for the betterment of Pakistan and its people."
+            </p>
+            <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 6px; display: inline-block;">
+                <input type="checkbox" id="agree" required style="width: auto; transform: scale(1.3);">
+                <label for="agree" style="display: inline; font-weight: bold; margin-left: 10px; font-size: 16px; color: #333;">
+                    I Accept / Mein Iqraar Karta/Karti Hoon
+                </label>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div><strong>Form Status:</strong> <span id="formStatus">Ready to submit</span></div>
+            <div><strong>Connection:</strong> <span id="connectionStatus">Checking...</span></div>
+            <div><strong>Storage:</strong> <span id="storageStatus">Checking...</span></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button type="submit" class="submit-btn" id="btnSubmit">
+                <span id="btnText">SUBMIT MEMBERSHIP</span>
+            </button>
+        </div>
+
+        <div id="loading">
+            <div style="font-size: 20px; margin-bottom: 10px;">🔄</div>
+            <div>Processing your request...</div>
+            <div style="font-size: 14px; color: #888; margin-top: 10px;" id="loadingDetails"></div>
+        </div>
+    </form>
+
+    <!-- Success Message -->
+    <div id="success-message">
+        <div style="font-size: 48px; color: #28a745; margin-bottom: 15px;">✅</div>
+        <h3 style="margin-top: 0; color: #155724;">Thank You! / Shukriya!</h3>
+        <p style="font-size: 16px; margin: 15px 0;">Your membership has been successfully recorded.</p>
+        <div style="background: white; padding: 15px; border-radius: 8px; margin: 20px 0; text-align: left;">
+            <p><strong>Membership ID:</strong> <span id="membershipId">---</span></p>
+            <p><strong>Submission Time:</strong> <span id="submissionTime">---</span></p>
+            <p><strong>Status:</strong> <span id="submissionStatus">---</span></p>
+        </div>
+        <p style="margin: 20px 0;">
+            <strong>Muhammad Danish Jinia</strong><br>
+            Karachi Cantonment Board
+        </p>
+        <div class="btn-group" style="justify-content: center;">
+            <button onclick="resetForm()" class="btn-secondary" style="max-width: 200px;">
+                Submit Another Form
+            </button>
+            <button onclick="viewPendingSubmissions()" class="btn-secondary" style="max-width: 200px;">
+                View Pending Submissions
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <strong>Digital Membership Drive - Ward 1, KCB</strong><br>
+        Offline & Online Capable Form<br>
+        Developed by MarcelTech • Version 2.0
+    </div>
+</div>
+
+<!-- Service Worker Registration -->
+<script>
+    // Register Service Worker for offline functionality
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+            .then(registration => {
+                console.log('Service Worker registered with scope:', registration.scope);
+            })
+            .catch(error => {
+                console.log('Service Worker registration failed:', error);
+            });
+    }
+</script>
+
+<!-- Main Application Script -->
+<script>
+    // -------------------------------------------------------------------------
+    // CONFIGURATION
+    // -------------------------------------------------------------------------
+    const CONFIG = {
+        APP_NAME: 'PPP_Membership_Form',
+        DB_NAME: 'PPP_Membership_DB',
+        DB_VERSION: 1,
+        STORE_NAME: 'submissions',
+        MAX_FILE_SIZE: 2 * 1024 * 1024, // 2MB
+        SYNC_INTERVAL: 30000, // 30 seconds
+        ONLINE_URL: 'https://script.google.com/macros/s/AKfycbzv3BVwwfusU9GO8UDgOVNHwk2yYqBZ9lQjcq70ktxNo41-qaKIzarQ61wZQy3GIJIYmA/exec' // Replace with your Google Web App URL
+    };
+
+    // -------------------------------------------------------------------------
+    // STATE MANAGEMENT
+    // -------------------------------------------------------------------------
+    let db = null;
+    let isOnline = navigator.onLine;
+    let isSyncing = false;
+    let pendingCount = 0;
+
+    // -------------------------------------------------------------------------
+    // DOM ELEMENTS
+    // -------------------------------------------------------------------------
+    const form = document.getElementById('pppForm');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnText = document.getElementById('btnText');
+    const loading = document.getElementById('loading');
+    const loadingDetails = document.getElementById('loadingDetails');
+    const successMsg = document.getElementById('success-message');
+    const offlineStorage = document.getElementById('offline-storage');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const connectionStatus = document.getElementById('connectionStatus');
+    const storageStatus = document.getElementById('storageStatus');
+    const formStatus = document.getElementById('formStatus');
+    const pendingCountSpan = document.getElementById('pendingCount');
+    const photoInput = document.getElementById('photoInput');
+    const filePreview = document.getElementById('filePreview');
+    const previewImage = document.getElementById('previewImage');
+
+    // -------------------------------------------------------------------------
+    // INDEXEDDB SETUP
+    // -------------------------------------------------------------------------
+    async function initDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(CONFIG.DB_NAME, CONFIG.DB_VERSION);
+            
+            request.onerror = (event) => {
+                console.error('Database error:', event.target.error);
+                reject(event.target.error);
+            };
+            
+            request.onsuccess = (event) => {
+                db = event.target.result;
+                console.log('Database opened successfully');
+                updateStorageStatus();
+                countPendingSubmissions();
+                resolve(db);
+            };
+            
+            request.onupgradeneeded = (event) => {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains(CONFIG.STORE_NAME)) {
+                    const store = db.createObjectStore(CONFIG.STORE_NAME, { 
+                        keyPath: 'id',
+                        autoIncrement: true 
+                    });
+                    store.createIndex('status', 'status', { unique: false });
+                    store.createIndex('timestamp', 'timestamp', { unique: false });
+                    console.log('Database store created');
+                }
+            };
+        });
+    }
+
+    // -------------------------------------------------------------------------
+    // OFFLINE STORAGE FUNCTIONS
+    // -------------------------------------------------------------------------
+    async function saveSubmissionOffline(formData) {
+        if (!db) await initDB();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([CONFIG.STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(CONFIG.STORE_NAME);
+            
+            const submission = {
+                ...formData,
+                status: 'pending',
+                timestamp: new Date().toISOString(),
+                synced: false,
+                attempts: 0
+            };
+            
+            const request = store.add(submission);
+            
+            request.onsuccess = () => {
+                console.log('Submission saved offline with ID:', request.result);
+                pendingCount++;
+                updatePendingCount();
+                resolve(request.result);
+            };
+            
+            request.onerror = (event) => {
+                console.error('Error saving submission:', event.target.error);
+                reject(event.target.error);
+            };
+        });
+    }
+
+    async function getPendingSubmissions() {
+        if (!db) await initDB();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([CONFIG.STORE_NAME], 'readonly');
+            const store = transaction.objectStore(CONFIG.STORE_NAME);
+            const index = store.index('status');
+            const request = index.getAll('pending');
+            
+            request.onsuccess = () => resolve(request.result || []);
+            request.onerror = (event) => reject(event.target.error);
+        });
+    }
+
+    async function updateSubmissionStatus(id, status) {
+        if (!db) await initDB();
+        
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([CONFIG.STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(CONFIG.STORE_NAME);
+            const request = store.get(id);
+            
+            request.onsuccess = () => {
+                const submission = request.result;
+                if (submission) {
+                    submission.status = status;
+                    submission.synced = true;
+                    submission.syncedAt = new Date().toISOString();
+                    
+                    const updateRequest = store.put(submission);
+                    updateRequest.onsuccess = () => {
+                        pendingCount--;
+                        updatePendingCount();
+                        resolve();
+                    };
+                    updateRequest.onerror = (event) => reject(event.target.error);
+                }
+            };
+            
+            request.onerror = (event) => reject(event.target.error);
+        });
+    }
+
+    async function countPendingSubmissions() {
+        if (!db) await initDB();
+        
+        const submissions = await getPendingSubmissions();
+        pendingCount = submissions.length;
+        updatePendingCount();
+        return pendingCount;
+    }
+
+    // -------------------------------------------------------------------------
+    // ONLINE SYNC FUNCTIONS
+    // -------------------------------------------------------------------------
+    async function syncPendingSubmissions() {
+        if (!isOnline || isSyncing) return;
+        
+        isSyncing = true;
+        updateStatus('Syncing...', 'syncing');
+        
+        try {
+            const pending = await getPendingSubmissions();
+            
+            if (pending.length === 0) {
+                updateStatus('Online', 'online');
+                isSyncing = false;
+                return;
+            }
+            
+            loadingDetails.textContent = `Syncing ${pending.length} pending submission(s)...`;
+            
+            for (const submission of pending) {
+                try {
+                    // Prepare form data for submission
+                    const formData = new FormData();
+                    Object.keys(submission).forEach(key => {
+                        if (key !== 'id' && key !== 'status' && key !== 'timestamp' && 
+                            key !== 'synced' && key !== 'attempts' && key !== 'syncedAt') {
+                            formData.append(key, submission[key]);
+                        }
+                    });
+                    
+                    // Add image data if exists
+                    if (submission.photoData) {
+                        formData.append("imageData", submission.photoData);
+                        formData.append("imageName", `photo_${submission.id}.jpg`);
+                        formData.append("imageMimeType", "image/jpeg");
+                    }
+                    
+                    // Send to server
+                    const response = await fetch(CONFIG.ONLINE_URL, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        await updateSubmissionStatus(submission.id, 'synced');
+                        console.log(`Submission ${submission.id} synced successfully`);
+                    } else {
+                        submission.attempts = (submission.attempts || 0) + 1;
+                        if (submission.attempts > 3) {
+                            await updateSubmissionStatus(submission.id, 'failed');
+                        }
+                    }
+                } catch (error) {
+                    console.error(`Error syncing submission ${submission.id}:`, error);
+                    submission.attempts = (submission.attempts || 0) + 1;
+                }
+            }
+            
+            await countPendingSubmissions();
+            updateStatus('Online', 'online');
+            
+        } catch (error) {
+            console.error('Sync error:', error);
+            updateStatus('Online (Sync failed)', 'online');
+        } finally {
+            isSyncing = false;
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // FORM SUBMISSION
+    // -------------------------------------------------------------------------
+    async function handleSubmit(event) {
+        event.preventDefault();
+        
+        // Validate form
+        if (!validateForm()) return;
+        
+        // Get form data
+        const formData = getFormData();
+        
+        // Get photo data
+        const photoData = await getPhotoData();
+        if (photoData) {
+            formData.photoData = photoData;
+        }
+        
+        // Update UI
+        btnSubmit.disabled = true;
+        btnText.textContent = 'Processing...';
+        loading.style.display = 'block';
+        formStatus.textContent = 'Submitting...';
+        
+        if (isOnline) {
+            // Try online submission first
+            loadingDetails.textContent = 'Submitting to server...';
+            
+            try {
+                await submitOnline(formData);
+                showSuccess(formData, 'submitted');
+            } catch (error) {
+                console.log('Online submission failed, saving offline:', error);
+                loadingDetails.textContent = 'Saving offline...';
+                await saveSubmissionOffline(formData);
+                showSuccess(formData, 'pending');
+            }
+        } else {
+            // Save offline
+            loadingDetails.textContent = 'Saving locally...';
+            await saveSubmissionOffline(formData);
+            showSuccess(formData, 'pending');
+        }
+    }
+
+    async function submitOnline(formData) {
+        const data = new FormData();
+        
+        // Convert formData object to FormData
+        Object.keys(formData).forEach(key => {
+            if (key !== 'photoData') {
+                data.append(key, formData[key]);
+            }
+        });
+        
+        // Add photo if exists
+        if (formData.photoData) {
+            data.append("imageData", formData.photoData);
+            data.append("imageName", `photo_${Date.now()}.jpg`);
+            data.append("imageMimeType", "image/jpeg");
+        }
+        
+        const response = await fetch(CONFIG.ONLINE_URL, {
+            method: 'POST',
+            body: data
+        });
+        
+        if (!response.ok) {
+            throw new Error('Server response not OK');
+        }
+        
+        return response;
+    }
+
+    // -------------------------------------------------------------------------
+    // UTILITY FUNCTIONS
+    // -------------------------------------------------------------------------
+    function getFormData() {
+        const data = {};
+        const formElements = form.elements;
+        
+        for (let element of formElements) {
+            if (element.name && element.type !== 'file') {
+                data[element.name] = element.value;
+            }
+        }
+        
+        return data;
+    }
+
+    async function getPhotoData() {
+        const file = photoInput.files[0];
+        if (!file) return null;
+        
+        // Validate file size
+        if (file.size > CONFIG.MAX_FILE_SIZE) {
+            alert('File size must be less than 2MB');
+            return null;
+        }
+        
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = (error) => reject(error);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function validateForm() {
+        const required = ['fullName', 'fatherName', 'cnic', 'mobile', 'address'];
+        let isValid = true;
+        
+        for (let field of required) {
+            const element = form.elements[field];
+            if (!element.value.trim()) {
+                element.style.borderColor = '#dc3545';
+                isValid = false;
+            } else {
+                element.style.borderColor = '#28a745';
+            }
+        }
+        
+        if (!form.elements.agree.checked) {
+            alert('Please accept the pledge to continue');
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+
+    function showSuccess(formData, status) {
+        form.style.display = 'none';
+        loading.style.display = 'none';
+        successMsg.style.display = 'block';
+        
+        // Generate a membership ID
+        const membershipId = 'PPP-' + Date.now().toString().slice(-8);
+        document.getElementById('membershipId').textContent = membershipId;
+        document.getElementById('submissionTime').textContent = new Date().toLocaleString();
+        
+        if (status === 'submitted') {
+            document.getElementById('submissionStatus').textContent = 'Submitted Online';
+            document.getElementById('submissionStatus').style.color = '#28a745';
+        } else {
+            document.getElementById('submissionStatus').textContent = 'Saved Offline (Pending Sync)';
+            document.getElementById('submissionStatus').style.color = '#ffc107';
+        }
+    }
+
+    function resetForm() {
+        form.reset();
+        form.style.display = 'block';
+        successMsg.style.display = 'none';
+        btnSubmit.disabled = false;
+        btnText.textContent = 'SUBMIT MEMBERSHIP';
+        filePreview.style.display = 'none';
+        updateFormStatus();
+    }
+
+    function updateStatus(text, type) {
+        statusText.textContent = text;
+        statusDot.className = 'status-dot ' + type;
+        connectionStatus.textContent = text;
+        
+        if (type === 'offline') {
+            offlineStorage.style.display = 'block';
+        } else {
+            offlineStorage.style.display = 'none';
+        }
+    }
+
+    function updatePendingCount() {
+        pendingCountSpan.textContent = pendingCount;
+        if (pendingCount > 0) {
+            formStatus.textContent = `${pendingCount} submission(s) pending sync`;
+        } else {
+            formStatus.textContent = 'Ready to submit';
+        }
+    }
+
+    function updateStorageStatus() {
+        if (db) {
+            storageStatus.textContent = 'Local storage available';
+            storageStatus.style.color = '#28a745';
+        } else {
+            storageStatus.textContent = 'Local storage unavailable';
+            storageStatus.style.color = '#dc3545';
+        }
+    }
+
+    function updateFormStatus() {
+        const requiredFields = ['fullName', 'fatherName', 'cnic', 'mobile', 'address'];
+        const filled = requiredFields.filter(field => 
+            form.elements[field] && form.elements[field].value.trim()
+        ).length;
+        
+        formStatus.textContent = `${filled}/${requiredFields.length} required fields filled`;
+    }
+
+    function clearPhoto() {
+        photoInput.value = '';
+        filePreview.style.display = 'none';
+    }
+
+    function viewPendingSubmissions() {
+        alert(`You have ${pendingCount} submission(s) pending sync. They will be automatically sent when you're online.`);
+    }
+
+    // -------------------------------------------------------------------------
+    // EVENT LISTENERS
+    // -------------------------------------------------------------------------
+    photoInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            if (file.size > CONFIG.MAX_FILE_SIZE) {
+                alert('File size must be less than 2MB');
+                this.value = '';
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                filePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Form input listeners for real-time validation
+    form.addEventListener('input', updateFormStatus);
+
+    // Network status listeners
+    window.addEventListener('online', () => {
+        isOnline = true;
+        updateStatus('Online', 'online');
+        syncPendingSubmissions();
+    });
+
+    window.addEventListener('offline', () => {
+        isOnline = false;
+        updateStatus('Offline', 'offline');
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Initialize database
+        await initDB();
+        
+        // Set form submit handler
+        form.addEventListener('submit', handleSubmit);
+        
+        // Set initial status
+        updateStatus(isOnline ? 'Online' : 'Offline', isOnline ? 'online' : 'offline');
+        
+        // Update form status
+        updateFormStatus();
+        
+        // Start periodic sync
+        setInterval(syncPendingSubmissions, CONFIG.SYNC_INTERVAL);
+        
+        // Initial sync if online
+        if (isOnline) {
+            setTimeout(syncPendingSubmissions, 2000);
+        }
+    });
+
+    // Add beforeunload listener to warn about pending submissions
+    window.addEventListener('beforeunload', (event) => {
+        if (pendingCount > 0) {
+            event.preventDefault();
+            event.returnValue = `You have ${pendingCount} pending submission(s). Are you sure you want to leave?`;
+        }
+    });
+</script>
+
+</body>
+</html>
